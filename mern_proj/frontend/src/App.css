@@ -1,0 +1,64 @@
+/* Base reset */ 
+html, body, #root { height: 100%; margin: 0; padding: 0; }
+* { box-sizing: border-box; }
+
+/* App wrapper */
+.app-wrapper { display: flex; flex-direction: column; min-height: 100%; background: #fafafa; }
+
+/* Content area */
+.app-content { width: 100%; max-width: 1280px; margin: 0 auto; padding: 16px; }
+.grid {
+  display: grid;
+  grid-template-columns: 320px 1fr; /* fixed sidebar + fluid main */
+  column-gap: 20px;                 /* space between filters & main */
+  row-gap: 16px;
+  align-items: start;
+}
+
+/* Responsive 3-column on large screens: sidebar (filters) + main + details */
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: 280px 1fr; }
+}
+
+/* Card-ish containers */
+.card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.sticky { position: sticky; top: 16px; }
+
+/* Typography helpers */
+.h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 12px; }
+
+/* Filters: make accordions compact on mobile */
+.MuiAccordion-root { border-radius: 12px; overflow: hidden; margin-bottom: 8px; }
+.MuiAccordionSummary-content { margin: 8px 0; }
+.MuiAccordionDetails-root { padding-top: 8px; }
+
+/* Data cards spacing */
+.card .MuiDataGrid-root { border: none; }
+.card .MuiDataGrid-toolbarContainer { padding: 0 0 8px 0; }
+
+/* Mobile grid: single column with filters button */
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: 1fr; }
+  .sticky { position: static; }
+}
+
+/* Ensure the main content can actually shrink and not overlap */
+.main-col { min-width: 0; display: grid; gap: 16px; }
+
+/* Cards should not clip popovers/menus */
+.card { overflow: visible; }
+
+/* Tighter sticky behavior on desktop */
+.sticky { position: sticky; top: 16px; }
+
+/* Upload button row – neat wrapping on small screens */
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* On mobile: single column, sticky off */
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: 1fr; }
+  .sticky { position: static; }
+}
+
+
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }

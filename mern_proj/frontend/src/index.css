@@ -1,0 +1,76 @@
+/* body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+} */
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Kill accidental horizontal overflow */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Images & media scale within their containers */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Utility wrappers */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1440px;    /* keep wide but manageable */
+  margin: 0 auto;       /* center on big screens */
+  padding: 16px;
+}
+
+/* Accordion & cards spacing cleanup (MUI) */
+.MuiAccordionSummary-content {
+  margin: 8px 0 !important;
+}
+.MuiAccordionSummary-root {
+  min-height: 40px !important;
+}
+.MuiAccordion-root {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Tables/DataGrid should not push page horizontally */
+.MuiDataGrid-root {
+  width: 100% !important;
+}
+
+/* If any legacy CSS set fixed widths, neutralize it */
+.container,
+.wrapper,
+.main,
+.content {
+  max-width: 100%;
+  width: 100%;
+}
